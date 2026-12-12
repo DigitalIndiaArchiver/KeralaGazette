@@ -25,7 +25,9 @@ jobs:
           python-version: "3.12"
 
       - name: Unit tests
-        run: python3 -m pytest tests/ -q || python3 -m unittest discover -s tests -v
+        run: |
+          pip install -q -r requirements.txt
+          python3 -m pytest tests/ -q
 
       - name: Backfill index from Internet Archive
         timeout-minutes: 20
