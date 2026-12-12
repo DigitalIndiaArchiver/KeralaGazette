@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-12",
+  "totals": {
+    "documents": 25523,
+    "ordinary": 13446,
+    "extraordinary": 12077
+  },
+  "ordinary_years": [
+    {
+      "year": 2023,
+      "documents": 251,
+      "issues": 3,
+      "first_date": "2023-12-12",
+      "last_date": "2023-12-26"
+    },
+    {
+      "year": 2024,
+      "documents": 4601,
+      "issues": 53,
+      "first_date": "2024-01-02",
+      "last_date": "2024-12-31"
+    },
+    {
+      "year": 2025,
+      "documents": 4490,
+      "issues": 52,
+      "first_date": "2025-01-07",
+      "last_date": "2025-12-30"
+    },
+    {
+      "year": 2026,
+      "documents": 4104,
+      "issues": 48,
+      "first_date": "2026-01-06",
+      "last_date": "2026-12-08"
+    }
+  ],
+  "extraordinary_years": [
+    {
+      "year": 2023,
+      "documents": 236,
+      "issues": 236,
+      "first_date": "2023-12-11",
+      "last_date": "2023-12-30"
+    },
+    {
+      "year": 2024,
+      "documents": 4120,
+      "issues": 4120,
+      "first_date": "2024-01-01",
+      "last_date": "2024-12-31"
+    },
+    {
+      "year": 2025,
+      "documents": 4406,
+      "issues": 4405,
+      "first_date": "2025-01-01",
+      "last_date": "2025-12-31"
+    },
+    {
+      "year": 2026,
+      "documents": 3315,
+      "issues": 3315,
+      "first_date": "2026-01-01",
+      "last_date": "2026-12-11"
+    }
+  ],
+  "latest_ordinary": {
+    "year": 2026,
+    "issue": 49,
+    "last_date": "2026-12-08"
+  }
+}

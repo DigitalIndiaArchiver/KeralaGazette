@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Originals &amp; archives — Kerala Gazette Archive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-title" href="index.html">Kerala Gazette Archive<span class="ta">കേരള സർക്കാർ ഗസറ്റ്</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Overview</a>
+      <a href="data.html">The data</a>
+      <a href="years.html">Years</a>
+      <a href="archives.html" class="active">Originals &amp; archives</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Originals &amp; archives</h1>
+
+  <h2>The official source</h2>
+  <p><a href="https://compose.kerala.gov.in/">COMPOSE</a> (Comprehensive
+  Operations and Management of Presses Over Secure Environment), built by
+  NIC Kerala State Centre for the Government Central Press,
+  Thiruvananthapuram, publishes the weekly Kerala Gazette and the daily
+  Extraordinary Gazette. The public <strong>eGazette Search</strong> needs
+  no login: open the home page once (it sets a session cookie), then search
+  by year / issue / department / keyword. Downloads are served by
+  <code>kgfiledownloadpdf</code>, <code>eogfiledownload</code> and
+  <code>kgSearchfiledownloadpdf</code>, and are session-gated — a bare
+  link pasted into a fresh browser bounces back to the home page.</p>
+  <p>Unlike the TN site, COMPOSE answered probes from outside India
+  (2026-12-12) — no geo-fence was observed. Enumeration, however, runs
+  through DWR RPC (<code>gazetteUploadDAO</code> / <code>eogRequestDAO</code>)
+  inside a browser session, not through static listing pages.</p>
+
+  <h2>The Internet Archive layer</h2>
+  <p>Every PDF in this index is preserved as an Internet Archive item under
+  <code>in.gazette.keralacompose.&lt;date&gt;.&lt;type&gt;-&lt;id&gt;</code>
+  (the JaiGyan / “Gazettes of India” collection), whose metadata carries
+  type, number, department, office and subject — and embeds the original
+  COMPOSE URL. This archive's index is built from that metadata; the
+  <code>PDF Link</code> column points at the IA copy, the
+  <code>Compose URL</code> column at the original.</p>
+
+  <h2>Pre-2021</h2>
+  <p>Gazettes before the COMPOSE era (02/10/2021) were published on
+  <code>gazette.kerala.gov.in</code>, which did not answer probes in
+  December 2026. The Wayback Machine holds captures of that host back to
+  2009. Mining them is future work — the same archaeology problem as
+  TNGazette's missing 2024–2025 ordinary years.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    An independent open-data project ·
+    <a href="https://github.com/DigitalIndiaArchiver/KeralaGazette">source &amp; datasets on GitHub</a> ·
+    data from <a href="https://compose.kerala.gov.in/">COMPOSE, Government Central Press, Kerala</a> via the
+    <a href="https://archive.org/details/gazetteofindia">Internet Archive</a>
+  </div>
+</footer>
+</body>
+</html>

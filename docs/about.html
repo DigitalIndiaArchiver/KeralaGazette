@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Kerala Gazette Archive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="site-title" href="index.html">Kerala Gazette Archive<span class="ta">കേരള സർക്കാർ ഗസറ്റ്</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Overview</a>
+      <a href="data.html">The data</a>
+      <a href="years.html">Years</a>
+      <a href="archives.html">Originals &amp; archives</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>About</h1>
+  <p>An independent archive of the Kerala Government Gazette, modeled on
+  the <a href="https://digitalindiaarchiver.github.io/TNGazette/">TN Gazette
+  Archive</a>. The gazette is the legal record of the state — notifications,
+  appointments, land acquisition, name changes — yet the official portal
+  offers only a session-bound search form: no bulk download, no stable
+  links, no index. This project supplies the missing index.</p>
+
+  <h2>Pipeline</h2>
+  <ol>
+    <li><strong>Backfill (IA-first).</strong> <code>scripts/backfill_ia.py</code>
+    reads the Internet Archive's <code>in.gazette.keralacompose.*</code>
+    metadata — the preserved PDFs — into per-year CSVs. Zero load on COMPOSE.</li>
+    <li><strong>Guard.</strong> <code>scripts/assert_datasets.py</code> refuses
+    any run that shrinks a year file or produces keyless rows.</li>
+    <li><strong>Stats.</strong> <code>scripts/build_site_stats.py</code>
+    regenerates <code>stats.json</code> before every commit.</li>
+    <li><strong>Weekly refresh.</strong> GitHub Actions re-runs the IA
+    backfill weekly, so new gazettes appear within days. Direct COMPOSE
+    enumeration (browser-session DWR) is the fallback for anything the IA
+    collection misses — planned, see below.</li>
+  </ol>
+
+  <h2 id="gaps">What this is not (yet)</h2>
+  <ul>
+    <li><strong>2021–2022.</strong> COMPOSE began 02/10/2021; the IA
+    collection starts Dec 2023. Harvesting those two years directly from
+    COMPOSE (session downloads, ~9–10k PDFs) is planned work.</li>
+    <li><strong>Pre-2021.</strong> The old <code>gazette.kerala.gov.in</code>
+    host did not answer in Dec 2026; Wayback captures exist back to 2009.
+    Archaeology is a separate effort.</li>
+    <li><strong>Full text.</strong> Unlike TNGazette, no extracted-markdown
+    corpus yet. The IA items carry OCR text; linking it is future work.</li>
+    <li><strong>Volume numbers.</strong> The <code>Vol</code> column is
+    empty pending a COMPOSE-side backfill.</li>
+  </ul>
+
+  <h2>Credit</h2>
+  <p>PDF preservation: the Internet Archive's “Gazettes of India” /
+  JaiGyan collection (uploader: Sushant Sinha). Source data: Government of
+  Kerala, Government Central Press (COMPOSE). This index is MIT-licensed;
+  the gazettes themselves are published-by-authority public records.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    An independent open-data project ·
+    <a href="https://github.com/DigitalIndiaArchiver/KeralaGazette">source &amp; datasets on GitHub</a> ·
+    data from <a href="https://compose.kerala.gov.in/">COMPOSE, Government Central Press, Kerala</a> via the
+    <a href="https://archive.org/details/gazetteofindia">Internet Archive</a>
+  </div>
+</footer>
+</body>
+</html>
